@@ -17,4 +17,10 @@ module.exports = class PetsController {
             console.log(err)
         }
     }
+
+    static async getPets(req, res) {
+
+        const pets = await Pet.findAll({raw: true})
+        res.json(pets)
+    }
 }

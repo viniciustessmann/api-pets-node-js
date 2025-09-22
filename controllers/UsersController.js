@@ -24,7 +24,6 @@ module.exports = class UserController {
             email: req.body.email
         }})
 
-
         const matchPassword = await bcrypt.compare(req.body.password, user.password)
 
         if (!matchPassword) {
